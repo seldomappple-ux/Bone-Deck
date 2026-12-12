@@ -1,0 +1,12 @@
+schema_version: 1
+mode: lite
+id: 3b283d2e-390f-4fc3-bd10-6256efe9c947
+name: Bone Deck
+cluster: null
+lifecycle: active
+kinds: []
+derived_from: null
+cover: null
+links:
+  chats: []
+  demo: null
