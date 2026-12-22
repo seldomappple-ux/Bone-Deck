@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Bone Deck · 工作台</title>
+  <link rel="icon" type="image/svg+xml" href="deck.svg">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/round2.css">
+  <link rel="stylesheet" href="styles/round3.css">
+  <link rel="stylesheet" href="styles/workspace.css">
+  <link rel="stylesheet" href="styles/lab.css">
+  <link rel="stylesheet" href="desktop.css">
+  <script defer src="icons.js"></script>
+  <script defer src="build/dashboard.js"></script>
+  <script defer src="desktop.js"></script>
+  <script defer src="atlas-bridge.js"></script>
+</head>
+<body>
+  <header id="deck-bar" hidden></header>
+  <section id="dashboard" aria-label="工作台概览与筛选"></section>
+  <section id="inspect" aria-label="工作台预览" hidden></section>
+  <section id="desk" aria-label="主桌面" hidden></section>
+  <main id="stage"></main>
+  <dialog id="popup"></dialog>
+  <input type="file" id="upload" accept="image/*" hidden>
+  <div id="toast" role="status"></div>
+  <aside id="float" hidden></aside>
+  <div id="drag-hint" hidden></div>
+</body>
+</html>

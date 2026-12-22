@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+dist-c2/
+dist-web/
+build/
+*.zip
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Local AI memory, internal data handoffs & early design prototypes
+.agents/
+AGENTS.md
+docs/AI_HANDOFF_*.md
+prototypes/

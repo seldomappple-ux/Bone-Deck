@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Bone Deck · 只读项目册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:24px 16px 60px;max-width:660px;background:#f4f5ef;color:#203531;font:15px/1.6 system-ui;overflow-wrap:anywhere}
+header,.filters,summary{display:flex;gap:10px;align-items:center}
+header{justify-content:space-between;margin-bottom:24px;letter-spacing:.12em}
+small,label,#count{color:#506760;font-size:13px}
+input,select,details{background:white;border:1px solid #d7dfd7;border-radius:14px;color:inherit;font:inherit;width:100%;padding:11px}
+label{flex:1;min-width:0;margin-top:10px}
+select{display:block;padding:7px;margin-top:4px}
+details{margin:10px 0;padding:14px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';color:#17715e}
+details[open]>summary:after{content:'−'}
+summary span{flex:1;min-width:0}
+summary small,progress{display:block}
+img{width:54px;height:54px;object-fit:cover;border-radius:10px}
+progress{accent-color:#1b8069;width:100%;height:7px;margin-top:6px}
+article{padding-top:10px;white-space:pre-line}
+.children{border-left:2px solid #98beac;padding-left:9px}
+.children details{padding:9px;border-width:1px 0 0;border-radius:0}
+button{font:inherit;color:#156954;border:0;background:#eef5ef;padding:6px 10px;border-radius:9px;margin:3px;overflow-wrap:anywhere;max-width:100%}
+</style>
+<header><strong>◩ BONE DECK</strong><small>项目册 · 只读</small></header>
+<input id="search" type="search" aria-label="搜索" placeholder="搜索项目、集群或记忆">
+<div class="filters">
+<label>领域<select id="domain"><option value="">全部领域</option></select></label>
+<label>状态<select id="status"><option value="">全部状态</option></select></label>
+</div>
+<p id="count" role="status">正在读取项目册…</p>
+<main></main>
+<script>
+const $ = id => document.getElementById(id)
+const labels = {active:'进行中',incubating:'孵化中',maintaining:'维护中',completed:'已完成',archived:'已归档'}
+function add(parent,tag,text) {
+  const element = document.createElement(tag)
+  if (text != null) element.textContent = text
+  parent.append(element)
+  return element
+}
+function show({clusters,products,relations}) {
+  const groups = new Map(clusters.map(c=>[c.id,c]))
+  const items = new Map(products.map(p=>[p.id,p]))
+  const all = [...clusters,...products]
+  const children = new Map()
+  for (const item of all) {
+    const parent = items.get(item.display_parent_id) || groups.get(item.cluster_id ?? item.parent_id)
+    if (!children.has(parent)) children.set(parent,[])
+    children.get(parent).push(item)
+    item.memory = (item.memory_docs||[]).map(doc=>[doc.stage,doc.summary].filter(Boolean).join(' · ')).filter(Boolean)
+    item.info = [item.project,item.subject,...item.domains].filter(Boolean).join(' · ')
+  }
+  for (const d of new Set(all.flatMap(x=>x.domains))) $('domain').add(new Option(d,d))
+  for (const s of new Set(all.map(x=>x.status).filter(Boolean))) $('status').add(new Option(labels[s],s))
+  const main = document.querySelector('main')
+  function card(host,x,nested) {
+    const box = add(host,'details')
+    x.box = box
+    const head = add(box,'summary')
+    const ref = x.cover || x.thumbs?.[0]
+    if (ref) {
+      const image = add(head,'img')
+      image.alt = ''
+      image.loading = 'lazy'
+      image.src = './data/'+ref
+    }
+    const title = add(head,'span')
+    add(title,'strong',x.name)
+    const parts = [groups.get(x.id)===x?'集群':'项目',labels[x.status]]
+    if (x.progress!=null) parts.push(x.progress+'%')
+    add(title,'small',parts.filter(Boolean).join(' · '))
+    if (x.progress!=null) {
+      const bar = add(title,'progress')
+      bar.max = 100
+      bar.value = x.progress
+    }
+    const body = add(box,'article')
+    if (x.info) add(body,'small',x.info)
+    if (x.next_step) add(body,'p','下一步 · '+x.next_step)
+    if (x.memory.length) add(body,'p','记忆摘要\n'+x.memory.join('\n'))
+    if (items.get(x.id)===x) {
+      for (const {source_id:a,target_id:b} of relations) {
+        const other = items.get(a===x.id?b:b===x.id?a:null)
+        if (other) add(body,'button','关联 · '+other.name).onclick = ()=>{
+          $('domain').value = $('status').value = $('search').value = ''
+          render()
+          for (let node=other.box;node;node=node.parentElement.closest('details')) node.open=true
+          other.box.scrollIntoView({block:'center'})
+        }
+      }
+    }
+    if (nested && children.has(x)) {
+      const list = add(box,'div')
+      list.className = 'children'
+      for (const child of children.get(x)) card(list,child,true)
+    }
+  }
+  function render() {
+    main.replaceChildren()
+    const q = $('search').value.trim().toLowerCase()
+    const d = $('domain').value, s = $('status').value
+    const filtered = q || d || s
+    const rows = filtered ? all.filter(x=>(!d||x.domains.includes(d)) && (!s||x.status===s)
+      && [x.name,x.info,x.next_step,...x.memory].join(' ').toLowerCase().includes(q)) : children.get(undefined)||[]
+    $('count').textContent = filtered ? rows.length+' 项匹配' : clusters.length+' 个集群 · '+products.length+' 个项目'
+    for (const x of rows) card(main,x,!filtered)
+  }
+  $('search').oninput = $('domain').onchange = $('status').onchange = render
+  render()
+}
+fetch('./data/snapshot.json').then(r=>r.json()).then(show).catch(()=>{
+  $('count').textContent='无法读取项目册，请稍后刷新。'
+})
+</script>
+</html>

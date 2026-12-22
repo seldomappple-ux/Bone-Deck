@@ -1,0 +1,107 @@
+{
+  "case": "legacy-home-to-independent-placements",
+  "legacy_config": {
+    "views": [{"id": "home", "name": "主桌面", "desktop_ids": null}],
+    "clusters": [
+      {"id": "a", "name": "摄影", "note": "保留手写笔记", "allow_publish": false},
+      {"id": "b", "name": "待交付"}
+    ],
+    "products": [
+      {"id": "p", "name": "外壳建模", "cluster_id": "a", "background": ["第一版"], "progress": 0},
+      {"id": "a", "name": "绕线器"},
+      {"id": "v2", "name": "绕线器二代"}
+    ],
+    "relations": [
+      {"type": "part_of", "source_id": "p", "target_id": "a"},
+      {"type": "evolved_from", "source_id": "v2", "target_id": "a"}
+    ],
+    "layouts": [
+      {"view_id": "home", "section": "cols:8", "entity_type": "product", "entity_id": "a", "x": 0, "y": 0, "width": 2, "height": 1},
+      {"view_id": "home", "section": "cols:8", "entity_type": "cluster", "entity_id": "a", "x": 2, "y": 0, "width": 2, "height": 2}
+    ]
+  },
+  "legacy_files": {
+    "notes/a.md": "绕线器原项目笔记"
+  },
+  "expected_after_migration": {
+    "notes/a.md": "绕线器原项目笔记",
+    "notes/group-a.md": "保留手写笔记",
+    "group-a.status": null,
+    "group-a.role": "organizer",
+    "a.role": "work",
+    "inside:a": [],
+    "tab:home": ["a", "v2", "group-a", "group-b"],
+    "inside:group-a": ["p"],
+    "inside:group-b": [],
+    "registered_ids": ["a", "p", "v2"],
+    "domains": [],
+    "layout_count": 2,
+    "publish_denied_at_least": ["group-a", "p"]
+  },
+  "steps": [
+    {"op": "create_desktop", "view_id": "second", "name": "Tab二"},
+    {"op": "place", "space_id": "tab:home", "product_id": "p"},
+    {"op": "place", "space_id": "tab:second", "product_id": "p"},
+    {"op": "place", "space_id": "inside:group-b", "product_id": "p"},
+    {"op": "set_rect", "space_id": "tab:second", "product_id": "p", "section": "cols:8", "x": 0, "y": 0, "width": 3, "height": 2},
+    {"op": "remember_fact", "product_id": "p", "fact": "交付两套"},
+    {"op": "unplace", "space_id": "inside:group-a", "product_id": "p"},
+    {"op": "reload_and_assert", "check": "empty_organizer"},
+    {"op": "undo_last_batch"},
+    {"op": "reload_and_assert", "check": "restored_organizer"},
+    {"op": "drag_corner", "source_space": "tab:home", "product_id": "v2", "target_id": "a"},
+    {"op": "reload_and_assert", "check": "expanded_work"},
+    {"op": "drag_out", "source_space": "inside:a", "product_id": "v2", "target_space": "tab:home", "section": "cols:8", "x": 6, "y": 0, "width": 1, "height": 1},
+    {"op": "reload_and_assert", "check": "empty_work"}
+  ],
+  "checks": {
+    "empty_organizer": {
+      "tab:home": ["a", "v2", "group-a", "group-b", "p"],
+      "inside:group-a": [],
+      "group-a.role": "organizer",
+      "group-a.status": null,
+      "group-a.tile": "ordinary",
+      "notes/group-a.md": "保留手写笔记",
+      "notes/a.md": "绕线器原项目笔记",
+      "publish_denied_at_least": ["group-a", "p"],
+      "formal_relations_unchanged": true
+    },
+    "restored_organizer": {
+      "inside:group-a": ["p"],
+      "background_p": ["第一版", "交付两套"],
+      "rect:tab:second:p:cols:8": [0, 0, 3, 2],
+      "rect:tab:home:a:cols:8": [0, 0, 2, 1],
+      "rect:tab:home:group-a:cols:8": [2, 0, 2, 2]
+    },
+    "expanded_work": {
+      "inside:a": ["v2"],
+      "tab:home": ["a", "group-a", "group-b", "p"],
+      "a.role": "work",
+      "a.tile": "container",
+      "notes/a.md": "绕线器原项目笔记",
+      "formal_relations_unchanged": true
+    },
+    "empty_work": {
+      "inside:a": [],
+      "a.role": "work",
+      "a.tile": "ordinary",
+      "notes/a.md": "绕线器原项目笔记",
+      "formal_relations_unchanged": true
+    }
+  },
+  "expected_final": {
+    "notes/a.md": "绕线器原项目笔记",
+    "notes/group-a.md": "保留手写笔记",
+    "group-a.status": null,
+    "inside:a": [],
+    "tab:home": ["a", "group-a", "group-b", "p", "v2"],
+    "spaces_containing_p": ["tab:home", "tab:second", "inside:group-a", "inside:group-b"],
+    "background_p": ["第一版", "交付两套"],
+    "progress_p": 0,
+    "rect:tab:home:v2:cols:8": [6, 0, 1, 1],
+    "rect_count": 4,
+    "registered_count": 3,
+    "formal_relations_unchanged": true,
+    "publish_denied_at_least": ["group-a", "p"]
+  }
+}

@@ -1,0 +1,216 @@
+.brand a{color:var(--accent);text-decoration:none}
+.brand a:hover{text-decoration:underline}
+#stage.detail:has(.revision){align-items:start;padding-top:clamp(14px,calc((100dvh - 890px)/2),100px)}
+.revision{max-width:930px;--pad:24px;--rail:290px;--gutter:26px;--row:100px;--space:18px}
+.revision.E{max-width:900px;--rail:300px;--row:96px}
+.revision.F{max-width:973px;--rail:252px;--row:98px}
+.revision .top{padding:19px var(--pad);gap:20px;background:linear-gradient(110deg,#c6b4ff09,transparent 70%);border-radius:16px 16px 0 0}
+.revision .cover{width:122px;height:110px}
+.revision .rename{margin:7px 0 10px}
+.revision .sizing{padding-left:28px;gap:18px}
+.revision .matrix{width:94px;gap:4px}
+.revision .info,.revision .related{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:var(--gutter);padding:18px var(--pad);align-items:start}
+.revision .info{border-bottom:1px solid var(--line)}
+.info>*,.entries,.event,.recent,.filelist,.meter>*{min-width:0}
+.revision h3{font-size:13px;color:#d6d6e4;font-weight:500}
+.info h3>span{color:var(--low);font:11px Consolas,monospace}
+.info .recent h3>span{margin-left:auto}
+.info textarea{width:100%;display:block;resize:none;line-height:1.7;font-size:13px;color:var(--ink);padding:1px;border-radius:4px}
+.info textarea:hover,.info textarea:focus{background:#ffffff06}
+.entries .todo,.timeline .todo{display:flex;align-items:flex-start;gap:14px;margin-top:10px;color:var(--mid);border-top:1px solid var(--line);padding:12px 0 0}
+.todo span{font-size:12px;line-height:1.9;white-space:nowrap;color:var(--accent)}
+.todo textarea{color:#cdd0dc;height:32px}
+.meter{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 16px}
+.meter h3{margin:0}
+.amount{color:var(--accent);font:16px 'Segoe UI',sans-serif;justify-self:end;display:flex;align-items:baseline;gap:2px}
+.amount input{appearance:textfield;width:3ch;text-align:right;font-size:25px;font-weight:300;line-height:1.25}
+.amount input::-webkit-inner-spin-button,.amount input::-webkit-outer-spin-button{appearance:none;margin:0}
+.amount input:hover{box-shadow:0 1px 0 #cebcff80}
+.track{grid-column:1/-1}
+.slider{display:block;appearance:none;width:100%;margin:0;height:22px;cursor:pointer;background:linear-gradient(90deg,#ab93f7,var(--accent) var(--value),#434553 var(--value)) left center/100% 5px no-repeat;touch-action:pan-y}
+.slider::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:#ebe4ff;border-radius:50%;box-shadow:0 0 0 3px #bb9dff24}
+.slider:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #bb9dff30}
+.presets{display:flex;justify-content:space-between}
+.presets button{font:11px/1.5 Consolas,monospace;color:var(--low);padding:0 3px}
+.presets button:hover{color:var(--accent)}
+.D .meter{margin-bottom:11px}
+.recent .launch{margin-top:13px;gap:6px}
+.recent .launch button{flex:auto;padding:7px 6px}
+.filelist{display:grid;gap:2px}
+.filelist button{background:none;border:0;justify-content:start;gap:9px;padding:8px 3px;color:var(--ink);text-align:left;font-size:12px}
+.filelist button:hover{background:var(--tint)}
+.filelist button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filelist time{margin-left:auto}
+.filelist svg{width:16px;color:var(--accent)}
+.filelist svg:last-child{width:13px;color:var(--low)}
+.E .meter{margin-bottom:12px}
+.dial{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c4acf9 var(--value),#434553 var(--value));position:relative;isolation:isolate}
+.dial:before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--sheet);z-index:-1}
+.dial .amount{font-size:12px;justify-self:center;gap:1px}
+.dial input{width:3ch;font-size:20px;text-align:center}
+.E .filelist button{padding-block:6px}
+.timeline .event{position:relative;display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0 10px 20px;line-height:1.75;color:var(--mid)}
+.event time{padding-top:4px}
+.event:before{content:'';position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--edge)}
+.event:after{content:'';position:absolute;left:1px;top:17px;width:7px;height:7px;background:#777b8b;box-shadow:0 0 0 4px var(--sheet);border-radius:50%}
+.event:first-of-type:after{background:var(--accent)}
+.timeline .todo{margin-top:12px}
+.F .info{grid-template-columns:minmax(0,1fr);row-gap:13px}
+.F .meter{grid-column:1/-1;grid-template-columns:auto 1fr auto;border-bottom:1px solid var(--line);padding-bottom:14px}
+.F .track{grid-column:2;grid-row:1}
+.F .presets{margin-bottom:-5px}
+.F .meter h3,.F .amount{align-self:start}
+.F .recent{display:grid;grid-template-columns:1fr auto;gap:10px}
+.F .recent h3{margin:0}
+.F .recent h3>span{margin-left:6px}
+.F .filelist{grid-area:2 / 1 / auto / -1;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.F .filelist button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 10px;padding:10px 12px;border:1px solid var(--line);background:#ffffff04}
+.F .filelist button:hover{background:var(--tint);border-color:#cebfff45}
+.F .filelist button svg:first-child{grid-row:span 2;width:22px;height:22px;stroke-width:1.5}
+.F .filelist button svg:last-child{grid-column:3;grid-row:1/3}
+.F .filelist time{grid-area:2 / 2;margin:0}
+.F .recent .launch{margin:0;grid-area:1 / 2}
+.F .entries{display:grid;grid-template-columns:1fr 1fr;gap:5px var(--gutter)}
+.F .entries h3{margin:0}
+.F .todo{grid-area:1 / 2 / 3;display:grid;grid-template-rows:29px auto;gap:5px;border:none;margin:0;padding:0 0 0 var(--gutter);border-left:1px solid var(--line)}
+.F .todo span{align-self:center}
+.F .todo textarea{height:46px}
+.revision .related{padding-bottom:var(--pad);align-items:start}
+.revision .well{height:auto;aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space);padding:var(--space);grid-auto-rows:var(--row);max-height:calc(2 * var(--row) + 3 * var(--space) + 2px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#555565 transparent;scroll-snap-type:y proximity;scroll-padding-top:var(--space);border-radius:13px}
+.revision .well:focus-visible{outline:1px solid var(--accent)}
+.revision .tile{scroll-snap-align:start;padding:9px 11px;border-radius:10px}
+.revision .tile:after{border-top-left-radius:9px}
+.revision .tile b{font-size:12px}
+.revision .tile img{transition:opacity .16s,transform .16s}
+.revision .tile:hover img{opacity:1;transform:scale(1.035)}
+.revision .none{align-self:center}
+.revision .gallery h3,.revision .relations h3{margin:0 0 10px;min-height:31px}
+.pager:not([hidden]){display:flex;align-items:center;gap:3px;margin-left:8px}
+.pager small{min-width:4ch;text-align:center}
+.pager .bare:first-child svg{transform:rotate(180deg)}
+.pager .bare:disabled{color:#656878;cursor:default}
+.revision .facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.revision .facets button{gap:7px;padding:11px 8px;border-color:var(--line);font-size:12px}
+.revision .facets button[aria-pressed=true]{border-color:#cebfff45}
+.revision .facets svg{width:15px}
+.revision .active-relation{margin-top:18px;padding:14px 0 0}
+.revision .few .facets{gap:6px}
+.revision .few .facets button{padding-block:5px}
+.revision .few .active-relation{border:none;padding:0;margin-top:6px}
+.mini>div:has(.D){width:930px}
+.mini>div:has(.E){width:900px}
+.mini>div:has(.F){width:973px}
+
+@container (max-width:840px){
+  .revision>div{--pad:18px;--gutter:18px;--rail:239px;--row:88px;--space:15px}
+  .revision .facets button{gap:5px;padding-inline:6px}
+  .revision .launch button{font-size:11px;gap:4px;padding:6px 4px}
+  .F .filelist{gap:10px}
+  .timeline .event{grid-template-columns:43px 1fr;gap:7px;padding-left:15px}
+  .E .meter{gap:10px}
+  .dial{width:68px;height:68px}
+  .E .presets button{font-size:10px}
+}
+@container (max-width:700px){
+  .revision>div{--pad:14px;--gutter:14px;--rail:200px;--space:14px;--row:82px}
+  .revision .top{gap:10px;padding-block:14px}
+  .revision .cover{width:82px;height:86px}
+  .revision .matrix{width:78px;gap:3px}
+  .revision .sizing{gap:9px;padding-left:10px}
+  .revision .rename{margin:4px 0 6px}
+  .revision .rename input{font-size:18px}
+  .revision .meta time{display:none}
+  .revision .info{padding-block:13px}
+  .revision .info textarea,.timeline .event{font-size:12px}
+  .D .entries .todo,.timeline .todo{gap:7px;padding-top:8px;margin-top:6px}
+  .todo textarea{height:43px}
+  .info .launch{gap:4px;margin-top:7px}
+  .info .launch button{font-size:11px;gap:3px}
+  .info .launch [data-action="money"] svg{display:none}
+  .info .filelist button{padding-block:6px;gap:6px}
+  .filelist svg:last-child{display:none}
+  .revision .related{--rail:126px;padding-top:12px}
+  .revision .facets{grid-template-columns:1fr;gap:3px}
+  .revision .facets button{padding:5px 8px;font-size:11px}
+  .revision .active-relation{margin-top:7px;padding-top:6px;font-size:11px}
+  .revision .few .facets{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .revision .few .facets button{justify-content:center;padding-inline:1px}
+  .revision .few .facets button :is(svg,small){display:none}
+  .revision .tile{padding:6px}
+  .revision .tile b{font-size:11px}
+  .revision .gallery h3,.revision .relations h3{margin-bottom:6px}
+  .D .meter{margin-bottom:5px}
+  .E .meter{gap:8px}
+  .E .presets button:nth-child(even){display:none}
+  .timeline .event{font-size:12px;padding-block:7px}
+  .F .filelist button{gap:5px;padding:7px}
+  .F .filelist button svg:first-child{width:15px;height:15px}
+  .F .meter{padding-bottom:10px}
+  .pager:not([hidden]){gap:0;margin-left:0}
+  .pager .bare{padding-inline:2px}
+}
+@container (max-width:580px){
+  .revision .well{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .revision .few .well:has(.tile:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .revision .related{--row:89px}
+  .revision .recent .launch button{padding:6px 3px}
+  .revision .info textarea[data-edit=note]{height:65px}
+  .E .info h3>span{display:none}
+  .revision .gallery h3{gap:5px}
+  .revision .sizing{gap:6px;padding-left:7px}
+  .revision .top .cover{width:74px;height:82px}
+}
+@container (max-width:490px){
+  .revision>div{--pad:11px;--gutter:11px;--space:12px}
+  .revision .top{gap:7px}
+  .revision .top .cover{display:flex;width:59px;height:68px}
+  .revision .top:has(.back) .cover{display:none}
+  .revision .top .cover>span:last-child{font-size:0;gap:0}
+  .revision .top .crumb{max-width:100%;font-size:10px}
+  .revision .title .rename input{font-size:16px;max-width:calc(100% - 25px)}
+  .revision .rename button{padding:3px}
+  .revision .matrix{width:70px}
+  .revision .sizing{flex-direction:column-reverse;gap:3px;border:none;padding:0}
+  .revision .sizing>div:first-child :is(span,small){display:none}
+  .revision .sizing output{font-size:13px;line-height:1}
+  .revision .info{grid-template-columns:minmax(0,1fr);gap:10px}
+  .revision .info textarea[data-edit=note]{height:44px}
+  .revision .info h3{margin-bottom:3px}
+  .revision .recent .launch button{padding:6px}
+  .revision .recent .launch [data-action="money"] svg{display:inline}
+  .revision .filelist button{padding:4px}
+  .revision .filelist svg:last-child{display:inline}
+  .F .recent h3>span,.F .filelist button svg:last-child{display:none}
+  .F .filelist{gap:7px}
+  .F .filelist button{grid-template-columns:auto 1fr;padding:7px;gap:5px;font-size:11px}
+  .F .filelist button svg:first-child{grid-row:1}
+  .F .filelist button span{grid-column:1/-1;grid-row:2}
+  .F .filelist time{grid-area:1 / 2}
+  .F .entries textarea[data-edit=note],.F .todo textarea{height:64px}
+  .E .meter{gap:15px}
+  .E .presets button:nth-child(even){display:block}
+  .E .info h3>span{display:inline}
+  .revision .related{--rail:96px;--row:86px}
+  .revision .gallery h3{font-size:12px;gap:4px}
+  .revision .facets button{padding:5px}
+  .revision .facets button svg,.revision .few .facets button svg,.revision .gallery h3>button svg,.pager small{display:none}
+  .revision .few .facets{grid-template-columns:1fr;gap:1px}
+  .revision .few .facets button{padding:2px}
+  .revision .few .active-relation{display:none}
+  .revision .few .well{--row:74px}
+  .revision .few .well:has(.tile:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .revision .well{--space:12px;padding:10px;max-height:calc(2 * var(--row) + var(--space) + 22px);scroll-padding-top:10px}
+  .revision .pager svg{display:block}
+  .revision .tile b{font-size:10px}
+  .revision .gallery h3>button{font-size:11px;padding:4px 0}
+}
+@container (max-width:360px){
+  .revision .top .cover{width:46px;height:56px}
+  .revision .meta{gap:4px}
+  .revision .matrix{width:62px}
+  .revision .related{--rail:78px;--gutter:8px}
+  .revision .facets button{padding-inline:2px;gap:2px}
+  .revision .gallery h3 .count{display:none}
+  .revision .gallery h3{gap:3px}
+  .revision .tile{padding:4px}
+}
